@@ -4,8 +4,26 @@
     box-sizing: border-box;
 }
 
+:root {
+    --dark-orange: #d23323;
+    --sidebar: #fdfbf8;
+    --hover-bg: #f2f2f2;
+    --sidebar-text: #464646;
+    --active-tab-bg: #feeee5;
+    --divider: #efeeef;
+
+    --low-priority: #256fe0;
+    --low-priority-bg: #ebf1fc;
+    --medium-priority: #ea880b;
+    --medium-priority-bg: #fef2eb;
+    --high-priority: #d1443c;
+    --high-priority-bg: #fbeceb;
+}
+
 body {
     height: 100vh;
+    display: flex;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 #sidebar {
@@ -13,7 +31,7 @@ body {
     width: 250px;
     position: relative;
     left: 0;
-    background-color: #fdfbf8;
+    background-color: var(--sidebar);
     transition: all .3s ease;
     display: flex;
     flex-direction: column;
@@ -42,12 +60,11 @@ body {
 }
 
 #sidebar-icon:hover {
-    background-color: #f2f2f2;
+    background-color: var(--hover-bg);
 }
 
 #tabs {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    color: #464646;
+    color: var(--sidebar-text);
     list-style: none;
     margin-top: 100px;
     display: flex;
@@ -74,17 +91,37 @@ body {
 }
 
 #tabs > li:first-child {
-    color: #d23323;
+    color: var(--dark-orange);
 }
 
 #tabs li:hover {
-    background-color: #f2f2f2;
+    background-color: var(--hover-bg);
 }
 
 #projects {
     font-weight: 500;
     margin-top: 30px;
     justify-content: space-between;
+}
+
+#tabs li.active {
+    background-color: var(--active-tab-bg);
+    color: var(--dark-orange);
+}
+
+#tabs li.active:hover {
+    background-color: var(--active-tab-bg);
+    color: var(--dark-orange);
+}
+
+#tabs > li.active svg {
+    stroke: var(--dark-orange);
+}
+
+#tabs > li.active svg#today-icon, 
+#tabs > li.active svg#week-icon {
+    fill: var(--dark-orange);
+    stroke: none;
 }
 
 #add-project-icon {
@@ -94,7 +131,7 @@ body {
 }
 
 #add-project-icon:hover {
-    stroke: #464646;
+    stroke: var(--sidebar-text);
 }
 
 #chevron-icon {
@@ -108,18 +145,396 @@ body {
 }
 
 #chevron-icon:hover {
-    stroke: #464646;
+    stroke: var(--sidebar-text);
 }
 
 #project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
     margin-left: 20px;
-    overflow: hidden;
-    transition: all .2s ease;
+    transition: transform .2s ease;
+}
+
+#project-list li {
+    display: flex;
+    align-items: center;
+}
+
+#project-list li svg {
+    flex-shrink: 0;
+}
+
+#project-list input {
+    border: 1px solid #00000030;
+    border-radius: 5px;
+    padding: 3px;
+    width: 80%;
+    background-color: white;
+    font-size: 15px;
+    color: var(--sidebar-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+#project-list input:focus {
+    outline: none;
+}
+
+.trash-icon {
+    opacity: 0;
+    margin-left: auto;
+    stroke: #b4b4b4;
+    transition: 
+        opacity .1s ease,
+        stroke .1s ease;
+}
+
+.trash-icon:hover {
+    stroke: #b43232;
+}
+
+#project-list li:hover .trash-icon {
+    opacity: 1;
 }
 
 .projects-hidden {
-    opacity: 0;
-    transform: translateY(-10px);
+    visibility: hidden;
+    transform: translateY(-15px);
     pointer-events: none;
 }
 
+h1 {
+    font-size: 27px;
+}
+
+#sidebar + #content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    padding-top: 60px;
+    padding-inline: 250px;
+    transition: all .3s ease;
+}
+
+#sidebar.closed + #content {
+    padding-inline: 350px;
+}
+
+#content > h1 {
+    font-weight: 600;
+}
+
+#todos {
+    list-style: none;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#todos > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    border-bottom: 1px solid var(--divider);
+    padding-block: 15px;
+    width: 100%;
+}
+
+.top-border {
+    border-top: 1px solid var(--divider);
+}
+
+#todos > li > button {
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#todos > li > button.p1 {
+    border: 2px solid var(--low-priority);
+    background-color: var(--low-priority-bg);
+}
+
+#todos > li > button.p1 svg {
+    stroke: var(--low-priority);
+}
+
+#todos > li > button.p2 {
+    border: 2px solid var(--medium-priority);
+    background-color: var(--medium-priority-bg);
+}
+
+#todos > li > button.p2 svg {
+    stroke: var(--medium-priority);
+}
+
+#todos > li > button.p3 {
+    border: 2px solid var(--high-priority);
+    background-color: var(--high-priority-bg);
+}
+
+#todos > li > button.p3 svg {
+    stroke: var(--high-priority);
+}
+
+.text {
+    margin-top: -5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.text > h2 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.text > h2.crossed {
+    text-decoration: line-through;
+}
+
+.text > p.description {
+    color: var(--sidebar-text);
+}
+
+.text > p.date {
+    display: flex;
+    gap: 3px;
+    color: var(--sidebar-text);
+    opacity: .7;
+    font-size: 13px;
+}
+
+.text > p.date > div {
+    opacity: .7;
+    position: relative;
+    top: 1px;
+}
+
+#todos > li > button > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#todos > li > button svg {
+    opacity: 0;
+    transition: opacity .1s ease;
+}
+
+#todos > li > button:hover svg {
+    opacity: 1;
+}
+
+#todos > li > button svg.checked {
+    opacity: 1;
+}
+
+.list-btns {
+    display: flex;
+    gap: 10px;
+    align-self: center;
+    margin-left: auto;
+    opacity: 0;
+}
+
+svg.edit {
+    cursor: pointer;
+}
+
+#todos > li:hover > .list-btns {
+    opacity: .7;
+}
+
+#add-task {
+    align-items: center;
+    gap: 5px;
+    color: var(--sidebar-text);
+    opacity: .7;
+    font-weight: 300;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity .2s ease;
+    width: max-content;
+}
+
+#add-task.visible {
+    display: flex;
+}
+
+#add-task.hidden {
+    display: none;
+}
+
+#add-task:hover {
+    opacity: 1;
+}
+
+#add-task-icon {
+    stroke: var(--dark-orange);
+}
+
+#edit-window {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #0000003f;
+    border-radius: 10px;
+    padding: 10px;
+    gap: 10px;
+    justify-content: space-around;
+}
+
+#edit-window.edit-mode {
+    margin-block: 10px;
+}
+
+#edit-window > input {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    border: none;
+}
+
+#edit-window > input#title {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+#edit-window > input#description {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+#edit-window > input:focus {
+    outline: none;
+}
+
+#options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#select-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#priorities {
+    display: flex;
+    gap: 5px;
+}
+
+#priorities input {
+    display: none;
+}
+
+#priorities span {
+    display: flex;
+    height: 1em;
+    width: 1em;
+    border-radius: 50%;
+    border: 1px solid;
+    transition: background-color .2s ease;
+}
+
+#priorities span#p1 {
+    border-color: var(--low-priority);
+    background-color: var(--low-priority-bg);
+}
+
+#priorities span#p1:hover {
+    background-color: var(--low-priority);
+}
+
+#priorities span#p2 {
+    border-color: var(--medium-priority);
+    background-color: var(--medium-priority-bg);
+}
+
+#priorities span#p2:hover {
+    background-color: var(--medium-priority);
+}
+
+#priorities span#p3 {
+    border-color: var(--high-priority);
+    background-color: var(--high-priority-bg);
+}
+
+#priorities span#p3:hover {
+    background-color: var(--high-priority);
+}
+
+#priorities input:checked + span#p1 {
+    background-color: var(--low-priority);
+}
+
+#priorities input:checked + span#p2 {
+    background-color: var(--medium-priority);
+}
+
+#priorities input:checked + span#p3 {
+    background-color: var(--high-priority);
+}
+
+#select-project {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    border: 1px solid #0000003e;
+    border-radius: 5px;
+    color: var(--sidebar-text);
+}
+
+#select-date {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    border: 1px solid #0000003e;
+    border-radius: 5px;
+    color: var(--sidebar-text);
+    text-align: center;
+    width: 110px;
+    height: 1.5em;
+}
+
+#save-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#save-options > button {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color .2s ease;
+}
+
+#save-options > button#cancel {
+    color: var(--sidebar-text);
+    background-color: #00000017;
+    cursor: pointer;
+}
+
+#save-options > button#cancel:hover {
+    background-color: #0000002d;
+}
+
+#save-options > button#save {
+    background-color: #f16f68;
+    color: white;
+    cursor: not-allowed;
+}
+
+#save-options > button#save.enabled {
+    background-color: var(--high-priority);
+    cursor: pointer;
+}
+
+#save-options > button#save.enabled:hover {
+    background-color: #96302a;
+}
